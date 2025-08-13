@@ -23,7 +23,7 @@ function WelcomeAlert() {
     <div variant>
     <Alert variant="success"  onClose={() => setShow(false)}   style={{
         background: "linear-gradient(135deg,'#06b6d4')",
-        color: "#22587fff",
+        color: "#fffc51ff",
         border: "none",
         borderRadius: "14px",
         boxShadow: "0 4px 12px rgba(0, 131, 232, 0.15)",

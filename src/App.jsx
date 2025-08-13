@@ -566,7 +566,7 @@ function About(){
 
 
 // ---------------------------
-// Contact page with EmailJS
+// Contact page with EmailJS vite
 // ---------------------------
 function Contact(){
   const formRef = React.useRef();
