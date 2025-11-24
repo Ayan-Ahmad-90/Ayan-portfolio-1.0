@@ -1,4 +1,4 @@
-/* General Page Layout */
+/* 🌟 General Page Layout */
 .projects-page {
   padding: 20px;
   text-align: center;
@@ -9,14 +9,14 @@
   margin-bottom: 20px;
 }
 
-/* Project Grid */
+/* 🌟 Project Grid */
 .grid-projects {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 20px;
 }
 
-/* Project Card */
+/* 🌟 Project Card */
 .project-card {
   border: 1px solid #ddd;
   border-radius: 10px;
@@ -41,7 +41,7 @@
   color: #555;
 }
 
-/* Skills Tags */
+/* 🌟 Skills Tags */
 .skills {
   margin: 10px 0;
 }
@@ -56,15 +56,16 @@
   color: #333;
 }
 
-/* Project Links */
+/* 🌟 Project Links */
 .project-links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   margin-top: 15px;
 }
 
-/* Buttons */
+/* 🌟 Buttons */
 .btn {
   text-decoration: none;
   color: white;
@@ -102,17 +103,20 @@
   background-color: #1e7e34;
 }
 
-/* Back Button Container */
+/* 🌟 Back Button Container */
 .back-home {
   margin-top: 30px;
 }
 
+/* 🌟 Fancy Info Box */
 .quick-info-box {
   border: 2px solid transparent;
-  background-image: linear-gradient(180deg,#061428,#081226), 
-                    linear-gradient(90deg,#06b6d4,#3b82f6,#06b6d4);
+  background-image: 
+    linear-gradient(180deg, #061428, #081226),
+    linear-gradient(90deg, #06b6d4, #3b82f6, #06b6d4);
   background-origin: border-box;
   background-clip: padding-box, border-box;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .quick-info-box:hover {
@@ -120,18 +124,65 @@
   box-shadow: 0 0 15px rgba(6,182,212,0.5);
 }
 
-/* Responsive Styling */
+/* ✅ Responsive Styling */
+
+/* Mobile phones */
 @media (max-width: 600px) {
   .page-title {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 
   .project-card {
-    padding: 15px;
+    padding: 12px;
   }
 
   .btn {
     padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .grid-projects {
+    grid-template-columns: 1fr; /* 1 column only */
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 601px) and (max-width: 900px) {
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  .grid-projects {
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  }
+
+  .project-card {
+    padding: 18px;
+  }
+
+  .btn {
     font-size: 0.85rem;
+  }
+}
+
+/* iPad Pro & large tablets */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .grid-projects {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1201px) {
+  .grid-projects {
+    grid-template-columns: repeat(4, 1fr); /* 4 columns */
   }
 }

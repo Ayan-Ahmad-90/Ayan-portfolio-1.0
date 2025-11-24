@@ -1,0 +1,10 @@
+<svg width="200" height="200" xmlns="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfP4KZa-Od18HvvWGcVuikBrJuKKpCvkQZ2bmUVu9HjbXhyUBRMMA92Xe7CIbwcyNSa1I&usqp=CAU">
+    <rect width="200" height="200" fill="#f3f3f3"/>
+    <g>
+        <rect x="40" y="60" width="120" height="80" rx="10" fill="#b3c6e7" stroke="#333" stroke-width="2"/>
+        <rect x="80" y="100" width="40" height="30" rx="5" fill="#fff" stroke="#333" stroke-width="1"/>
+        <polygon points="100,70 120,100 80,100" fill="#e0e0e0" stroke="#333" stroke-width="1"/>
+        <rect x="90" y="110" width="20" height="10" rx="2" fill="#b3c6e7"/>
+        <text x="100" y="150" font-size="14" text-anchor="middle" fill="#333" font-family="Arial">Upload Image</text>
+    </g>
+</svg>

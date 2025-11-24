@@ -8,9 +8,9 @@ import { motion } from 'framer-motion';
 import emailjs from 'emailjs-com';
 import Button from 'react-bootstrap/Button';
 import WelcomeAlert from './welcomealert';
-import { AlertHeading } from 'react-bootstrap';
-import { p } from 'framer-motion/client';
 import Dropdown from 'react-bootstrap/Dropdown';
+import Pdf from './Pdf';
+import { image } from 'framer-motion/client';
 // import { Link } from 'react-router-dom';
 
 // ---------------------------
@@ -97,6 +97,24 @@ live: 'https://ayan-ahmad-90.github.io/AuroraWeather/',
   image: 'https://media.istockphoto.com/id/175384956/photo/padlock-on-hundred-dollar-bill.jpg?s=612x612&w=0&k=20&c=OprM1TQuL1fX2Xxpf-HumK3K4_WLEjuFQE3Gckbh0Ck=',
   github: 'https://github.com/yourusername/stock-market-predictor',
   live: 'https://your-live-demo-url.com'
+},
+{
+  id: 'aynova-hub',
+  title: 'Aynova Hub',
+  desc: 'A unified digital platform connecting education, creativity, and smart tools. Built to simplify learning, access resources, explore projects, and experience innovative web utilities — all within one ecosystem.',
+  tech: ['HTML', 'CSS', 'JavaScript', 'TailwindCSS', 'React', 'Node.js'],
+  image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMB698PPeeG2jxodgW44Oym6MSTXOqJhEa_ls_7uBCKqh1YZZU2uJGNEQYqXpW9TwzUYA&usqp=CAU', // add your real preview image if available
+  github: 'https://github.com/yourusername/aynova-hub',      // replace with actual repo link
+  live: 'https://aynova-hub.vercel.app/'
+},
+{
+  id: 'darshana-ai-travel',
+  title: 'DarShana - AI-Powered Travel',
+  desc: 'Discover India’s cultural festivals, hidden destinations, sustainable routes and personalized travel experiences powered by AI. Vision: “भारत के हर कोने का दर्शन” — see every corner of India.',
+  tech: ['HTML', 'CSS', 'JavaScript', 'AI/ML (Mood Analysis)', 'React (or framework used)', 'Map & AR Integration'],
+  image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ03ZndXGsFqr-_d1ZHOv_uHaOrbt-S70Myf8L1I98P2sR-eq5t_igHhIiYUvwSKiejelg&usqp=CAU', // update with actual preview screenshot if available
+  github: 'https://github.com/ayan-ahmad02/DarShana',      // replace with actual repo link if it’s public
+  live: 'https://ayan-ahmad02.github.io/DarShana/'
 }
 ];
 
@@ -216,10 +234,6 @@ function Navbar() {
 // ---------------------------
 function Home() {
   const navigate = useNavigate();
-
-  const downloadResume = () => {
-    window.open("/resume.pdf", "_blank");
-  };
 
   return (
     <div style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px" }}>
@@ -365,56 +379,72 @@ function Home() {
           </div>
         </div>
 
-        <div style={{ width: 320 }}>
-          <div
-            style={{
-              padding: 12,
-              background: "linear-gradient(180deg,#061428,#081226)",
-              borderRadius: 12,
-            }}
-          >
-            <h3 style={{ margin: "0 0 8px 0" }}>⚡ Quick Info</h3>
-            <div style={{ color: "#94a3b8" }}>
-              🎓 B.Tech 2nd year · DSMNRU · Lucknow
-            </div>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 10 }}>
-              {[
-                "🌐 HTML",
-                "🎨 CSS",
-                "⚡ JavaScript",
-                "⚛️ React (learning)",
-                "🐍 Python",
-              ].map((s) => (
-                <div
-                  key={s}
-                  style={{
-                    background: "rgba(255,255,255,0.03)",
-                    padding: "6px 8px",
-                    borderRadius: 8,
-                    fontSize: 13,
-                  }}
-                >
-                  {s}
-                </div>
-              ))}
-            </div>
-            <div style={{ marginTop: 10 }}>
-              <button
-                onClick={downloadResume}
-                className="btn-ghost"
-                style={{
-                  padding: "8px 10px",
-                  borderRadius: 8,
-                  background: "rgba(255,255,255,0.02)",
-                  border: "none",
-                  cursor: "pointer",
-                }}
-              >
-                📄 Download Resume
-              </button>
-            </div>
-          </div>
+        <div
+  style={{
+    width: 320,
+    // Mobile-friendly adjustments
+    margin: "0 auto",
+    borderRadius:"20px",
+  }}
+  className="quick-info-box"
+>
+  <div
+    style={{
+      padding: 12,
+      background: "linear-gradient(180deg,#061428,#081226)",
+      borderRadius: 12,
+      borderRadius:"20px",
+    }}
+  >
+    <h3 style={{ margin: "0 0 8px 0" }}>⚡ Quick Info</h3>
+    <div style={{ color: "#94a3b8" }}>
+      🎓 B.Tech 2nd year · DSMNRU · Lucknow
+    </div>
+    <div
+      style={{
+        display: "flex",
+        gap: 8,
+        flexWrap: "wrap",
+        marginTop: 10,
+      }}
+    >
+      {[
+        "🌐 HTML",
+        "🎨 CSS",
+        "⚡ JavaScript",
+        "⚛️ React (learning)",
+        "🐍 Python",
+        <Pdf />,
+      ].map((s) => (
+        <div
+          key={s}
+          style={{
+            background: "rgba(255,255,255,0.03)",
+            padding: "6px 8px",
+            borderRadius: 8,
+            fontSize: 13,
+          }}
+        >
+          {s}
         </div>
+      ))}
+    </div>
+  </div>
+
+  {/* Mobile CSS */}
+  <style>
+    {`
+      @media (max-width: 768px) {
+        .quick-info-box {
+          width: 100% !important;
+          margin-bottom: 20px;
+          order: -1; /* move above main text */
+        }
+      }
+    `}
+  </style>
+</div>
+
       </motion.div>
 
       <section style={{ marginTop: 28 }}>
@@ -522,20 +552,46 @@ function ProjectCard({p}){
 function About(){
   return (
     <div style={{maxWidth:1100,margin:'0 auto',padding:'0 20px'}}>
-      <h2>About Me</h2>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 320px',gap:18}}>
+      <h2 style={{textAlign:'center',marginBottom:20}}>About Me</h2>
+
+      <div 
+        style={{
+          display:'grid',
+          gridTemplateColumns:'1fr 320px',
+          gap:18,
+        }}
+      >
+        {/* Left Section */}
         <div>
-          <p>Hi, I'm Ayan Ahmad! I'm currently pursuing a Bachelor of Technology in Computer Science & Engineering from DSMNRU, Lucknow.</p>
+          {/* Profile Image */}
+          <div style={{display:'flex',justifyContent:'center',marginBottom:20}}>
+            <img 
+              src="https://media.licdn.com/dms/image/v2/D4D03AQHOEhkAYRFURA/profile-displayphoto-scale_200_200/B4DZnUwqxwGgAY-/0/1760211153133?e=2147483647&v=beta&t=MfqGf3JSoF4XE6-RXezt6VTzTQMhRpLiFhBp2l9H-To" 
+              alt="Ayan Ahmad"
+              style={{
+                width:180,
+                height:180,
+                borderRadius:'50%',
+                objectFit:'cover',
+                boxShadow:'0 4px 12px rgba(0,0,0,0.2)'
+              }}
+            />
+          </div>
+
+          <p>Hi, I'm <b>Ayan Ahmad</b>! I'm currently pursuing a Bachelor of Technology in Computer Science & Engineering from DSMNRU, Lucknow.</p>
           <p>🚀 Driven by Curiosity. Powered by Code. I'm a passionate tech learner with a strong interest in web development, frontend technologies, and problem-solving. I thrive in collaborative environments like hackathons where innovation and creativity meet real-world challenges.</p>
           <p>I believe in continuous learning, and I’m always eager to explore new tools, frameworks, and technologies that enhance user experience and bring ideas to life.</p>
+
           <h3>💡 My Vision:</h3>
           <p>To become a skilled web developer who builds modern, responsive, and impactful digital products for users across the globe.</p>
+
           <h3>🛠️ Tech Stack & Skills:</h3>
           <ul>
             <li>Languages: Python, C, C++, Java, HTML, CSS, JavaScript</li>
             <li>Frameworks: React.js</li>
             <li>Expertise: Frontend Development, Web Development, DSA (Data Structures & Algorithms)</li>
           </ul>
+
           <h3>🧠 Core Values:</h3>
           <ul>
             <li>Hardworking</li>
@@ -543,16 +599,22 @@ function About(){
             <li>Positive Attitude</li>
             <li>Growth Mindset</li>
           </ul>
+
           <h3>🌍 Languages I Speak:</h3>
           <p>Hindi, English</p>
           <p>📬 Let’s connect and grow together in the world of tech!</p>
         </div>
 
+        {/* Right Section (Contact Card) */}
         <div>
-          <div style={{padding:12,background:'linear-gradient(180deg,#061428,#081226)',borderRadius:12}}>
+          <div style={{
+            padding:12,
+            background:'linear-gradient(180deg,#061428,#081226)',
+            borderRadius:12
+          }}>
             <h3>Contact</h3>
-            <p style={{color:'#94a3b8',margin:0}}>Email: chaudharyayan100@gmail.com</p>
-            <p style={{color:'#94a3b8',marginTop:6}}>Phone: 8791898194</p>
+            <p style={{color:'#94a3b8',margin:0}}>Email: ayanchaudhary414@gmail.com</p>
+            <p style={{color:'#94a3b8',marginTop:6}}>Phone: 8791xxxx94</p>
             <div style={{marginTop:8,display:'flex',gap:8}}>
               <a href="https://github.com/Ayan-Ahmad-90" target="_blank" rel="noreferrer" style={{textDecoration:'none'}}>GitHub</a>
               <a href="https://www.linkedin.com/in/ayan-ahmad3829" target="_blank" rel="noreferrer" style={{textDecoration:'none'}}>LinkedIn</a>
@@ -560,10 +622,24 @@ function About(){
           </div>
         </div>
       </div>
+
+      {/* 📱 Mobile Responsive Fix */}
+      <style>
+        {`
+          @media (max-width: 768px) {
+            div[style*="grid-template-columns"] {
+              grid-template-columns: 1fr !important;
+            }
+            div[style*="justify-content:center"] img {
+              width: 140px !important;
+              height: 140px !important;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 }
-
 
 // ---------------------------
 // Contact page with EmailJS vite
@@ -571,22 +647,36 @@ function About(){
 function Contact(){
   const formRef = React.useRef();
   const [status, setStatus] = useState('');
+  const [sending, setSending] = useState(false);
 
-  const sendEmail = (e)=>{
+  const sendEmail = (e) => {
     e.preventDefault();
-    setStatus('Sending...');
-    emailjs.sendForm('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', formRef.current, 'YOUR_USER_ID')
-      .then((result)=>{
-        setStatus('Message sent — thank you!');
-      },(error)=>{
-        setStatus('Sending failed — try again later');
-      });
+    setSending(true);
+    setStatus("");
+
+    emailjs
+      .sendForm(
+        "service_d6mshkk",
+        "template_ysa4wpb",
+        formRef.current,
+        "v42QIxOuFIrgQoC4E"
+      )
+      .then(
+        (result) => {
+          setSending(false);
+          setStatus("✅ Message sent — thank you!");
+        },
+        (error) => {
+          setSending(false);
+          setStatus("❌ Sending failed — try again later");
+        }
+      );
   };
 
   return (
     <div style={{maxWidth:1100,margin:'0 auto',padding:'0 20px'}}>
-      <h2>Contact Me</h2>
-      <div style={{display:'grid',gridTemplateColumns:'1fr 360px',gap:18}}>
+      <h2 style={{ marginBottom: 20, textAlign: "left"}}>Contact Me</h2>
+      <div className="contact-grid">
         <div>
           <form ref={formRef} onSubmit={sendEmail} style={{display:'grid',gap:8}}>
             <input name="name" placeholder="Your name" required style={{padding:8,borderRadius:8,border:'none',background:'rgba(255,255,255,0.02)'}} />
@@ -597,17 +687,82 @@ function Contact(){
           </form>
         </div>
 
-        <div>
-          <div style={{padding:12,background:'linear-gradient(180deg,#061428,#081226)',borderRadius:12}}>
+        {/* Other Ways (Desktop only) */}
+        <div className="desktop-other-ways">
+          <div style={boxStyle}>
             <h3>Other ways</h3>
-            <p style={{color:'#94a3b8'}}>Email: chaudharyayan100@gmail.com</p>
-            <p style={{color:'#94a3b8'}}>LinkedIn: /ayan-ahmad3829</p>
+      <p style={{ color: "#94a3b8" }}>📧 Email: ayanchaudhary414@gmail.com</p>
+      <p style={{ color: "#94a3b8" }}>📞 Phone: 8791xxxx94</p>
+      <p style={{ color: "#94a3b8" }}>💼 LinkedIn: /ayan-ahmad3829</p>
+      <p style={{ color: "#94a3b8" }}>💻 GitHub: /Ayan-Ahmad-90</p>
           </div>
         </div>
       </div>
+
+            {/* CSS Styles */}
+      <style>
+        {`
+          /* Dots Animation */
+          .dots span {
+            animation: blink 1.5s infinite;
+          }
+          .dots span:nth-child(2) { animation-delay: 0.2s; }
+          .dots span:nth-child(3) { animation-delay: 0.4s; }
+
+          @keyframes blink {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+          }
+
+          button:hover:enabled {
+            background: #0891b2 !important;
+          }
+        `}
+      </style>
+            {/* 📱 Mobile Responsive Fix */}
+      <style>
+        {`
+          @media (max-width: 768px) {
+            div[style*="desktop-other-ways"] {
+              desktop-other-ways: 1fr !important;
+            }
+            div[style*="justify-content:center"] img {
+              width: 140px !important;
+              height: 140px !important;
+            }
+          }
+        `}
+      </style>
     </div>
   );
 }
+
+// ✅ Styles
+const inputStyle = {
+  padding: 10,
+  borderRadius: 8,
+  border: "none",
+  background: "rgba(255,255,255,0.05)",
+  color: "#fff",
+};
+
+const buttonStyle = {
+  padding: 10,
+  borderRadius: 8,
+  background: "#06b6d4",
+  border: "none",
+  cursor: "pointer",
+  color: "#fff",
+  fontWeight: "bold",
+};
+
+const boxStyle = {
+  padding: 12,
+  background: "linear-gradient(180deg,#061428,#081226)",
+  borderRadius: 12,
+};
+
 
 // ---------------------------
 // App root
@@ -657,6 +812,6 @@ export default function MainApp() {
       </div>
     </Router>
   </>
-);
-}
+  );
+}''
 
