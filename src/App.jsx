@@ -5,13 +5,11 @@ import './index.css';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import emailjs from 'emailjs-com';
+import emailjs from '@emailjs/browser';
 import Button from 'react-bootstrap/Button';
 import WelcomeAlert from './welcomealert';
 import Dropdown from 'react-bootstrap/Dropdown';
 import Pdf from './Pdf';
-import { image } from 'framer-motion/client';
-// import { Link } from 'react-router-dom';
 
 // ---------------------------
 // Projects data (editable)
@@ -549,97 +547,71 @@ function ProjectCard({p}){
 // ---------------------------
 // About page
 // ---------------------------
-function About(){
+function About() {
   return (
-    <div style={{maxWidth:1100,margin:'0 auto',padding:'0 20px'}}>
-      <h2 style={{textAlign:'center',marginBottom:20}}>About Me</h2>
+    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 20px' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: 20 }}>About Me</h2>
 
       <div 
         style={{
-          display:'grid',
-          gridTemplateColumns:'1fr 320px',
-          gap:18,
+          display: 'grid',
+          gridTemplateColumns: '1fr 320px',
+          gap: 18,
         }}
       >
-        {/* Left Section */}
+
+        {/* -------- LEFT SIDE -------- */}
         <div>
-          {/* Profile Image */}
-          <div style={{display:'flex',justifyContent:'center',marginBottom:20}}>
-            <img 
-              src="https://media.licdn.com/dms/image/v2/D4D03AQHOEhkAYRFURA/profile-displayphoto-scale_200_200/B4DZnUwqxwGgAY-/0/1760211153133?e=2147483647&v=beta&t=MfqGf3JSoF4XE6-RXezt6VTzTQMhRpLiFhBp2l9H-To" 
+
+          <div style={{ display:'flex', justifyContent:'center', marginBottom:20 }}>
+            <img
+              src="https://media.licdn.com/dms/image/v2/D4D03AQHOEhkAYRFURA/profile-displayphoto-scale_200_200/B4DZnUwqxwGgAY-/0/1760211153133?e=2147483647&v=beta&t=MfqGf3JSoF4XE6-RXezt6VTzTQMhRpLiFhBp2l9H-To"
               alt="Ayan Ahmad"
               style={{
-                width:180,
-                height:180,
-                borderRadius:'50%',
-                objectFit:'cover',
-                boxShadow:'0 4px 12px rgba(0,0,0,0.2)'
+                width: 180,
+                height: 180,
+                borderRadius: '50%',
+                objectFit: 'cover',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.2)'
               }}
             />
           </div>
 
           <p>Hi, I'm <b>Ayan Ahmad</b>! I'm currently pursuing a Bachelor of Technology in Computer Science & Engineering from DSMNRU, Lucknow.</p>
-          <p>🚀 Driven by Curiosity. Powered by Code. I'm a passionate tech learner with a strong interest in web development, frontend technologies, and problem-solving. I thrive in collaborative environments like hackathons where innovation and creativity meet real-world challenges.</p>
-          <p>I believe in continuous learning, and I’m always eager to explore new tools, frameworks, and technologies that enhance user experience and bring ideas to life.</p>
+
+          <p>🚀 Driven by Curiosity. Powered by Code. I love building websites, solving problems, and learning new technologies like React, backend tools, and AI-based projects.</p>
 
           <h3>💡 My Vision:</h3>
-          <p>To become a skilled web developer who builds modern, responsive, and impactful digital products for users across the globe.</p>
+          <p>To become a skilled full-stack developer and build impactful digital solutions that help people.</p>
 
-          <h3>🛠️ Tech Stack & Skills:</h3>
+          <h3>🛠 Tech Skills:</h3>
           <ul>
-            <li>Languages: Python, C, C++, Java, HTML, CSS, JavaScript</li>
-            <li>Frameworks: React.js</li>
-            <li>Expertise: Frontend Development, Web Development, DSA (Data Structures & Algorithms)</li>
+            <li>Languages: Python, C, C++, Java, JavaScript</li>
+            <li>Web: HTML, CSS, React.js</li>
+            <li>Tools: GitHub, Firebase, Bootstrap</li>
           </ul>
 
-          <h3>🧠 Core Values:</h3>
-          <ul>
-            <li>Hardworking</li>
-            <li>Honest</li>
-            <li>Positive Attitude</li>
-            <li>Growth Mindset</li>
-          </ul>
-
-          <h3>🌍 Languages I Speak:</h3>
+          <h3>🌍 Languages:</h3>
           <p>Hindi, English</p>
-          <p>📬 Let’s connect and grow together in the world of tech!</p>
         </div>
 
-        {/* Right Section (Contact Card) */}
+        {/* -------- RIGHT CARD -------- */}
         <div>
           <div style={{
-            padding:12,
-            background:'linear-gradient(180deg,#061428,#081226)',
-            borderRadius:12
+            padding: 12,
+            background: 'linear-gradient(180deg,#061428,#081226)',
+            borderRadius: 12
           }}>
-            <h3>Contact</h3>
-            <p style={{color:'#94a3b8',margin:0}}>Email: ayanchaudhary414@gmail.com</p>
-            <p style={{color:'#94a3b8',marginTop:6}}>Phone: 8791xxxx94</p>
-            <div style={{marginTop:8,display:'flex',gap:8}}>
-              <a href="https://github.com/Ayan-Ahmad-90" target="_blank" rel="noreferrer" style={{textDecoration:'none'}}>GitHub</a>
-              <a href="https://www.linkedin.com/in/ayan-ahmad3829" target="_blank" rel="noreferrer" style={{textDecoration:'none'}}>LinkedIn</a>
-            </div>
+            <h3>📩 Contact</h3>
+            <p style={{ color: '#94a3b8', margin: 0 }}>Email: <b>ayanchaudhary414@gmail.com</b></p>
+            <p style={{ color: '#94a3b8' }}>LinkedIn: @ayan-ahmad3829</p>
           </div>
         </div>
       </div>
-
-      {/* 📱 Mobile Responsive Fix */}
-      <style>
-        {`
-          @media (max-width: 768px) {
-            div[style*="grid-template-columns"] {
-              grid-template-columns: 1fr !important;
-            }
-            div[style*="justify-content:center"] img {
-              width: 140px !important;
-              height: 140px !important;
-            }
-          }
-        `}
-      </style>
     </div>
   );
 }
+
 
 // ---------------------------
 // Contact page with EmailJS vite
